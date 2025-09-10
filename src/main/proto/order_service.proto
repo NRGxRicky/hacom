@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.hacom.hacom_order_processor.grpc";
+option java_outer_classname = "OrderServiceProto";
+
+service OrderService {
+  rpc CreateOrder (OrderRequest) returns (OrderResponse) {}
+}
+
+message OrderRequest {
+  string order_id = 1;
+  string customer_id = 2;
+  string customer_phone_number = 3;
+  repeated string items = 4;
+}
+
+message OrderResponse {
+  string order_id = 1;
+  string status = 2;
+}

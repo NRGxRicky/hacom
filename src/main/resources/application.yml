@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: hacom-order-processor
+  data:
+    mongodb:
+      uri: "mongodb://127.0.0.1:27017"
+      database: exampleDb
+
+server:
+  port: 9898
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+smpp:
+  host: localhost
+  port: 2775
+  systemId: your_system_id
+  password: your_password
+  systemType: YOUR_SYSTEM_TYPE
+
+logging:
+  config: classpath:log4j2.yml
